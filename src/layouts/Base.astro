@@ -4,7 +4,7 @@ import Cookiebanner from "../components/Cookiebanner.astro";
 import { KALENDERJAREN } from "../lib/vakanties.js";
 import { vandaag } from "../lib/datum.js";
 import { GEWIJZIGD } from "../lib/vakanties.js";
-const { title, description: beschrijving, canonical, jsonLd = [], kruimels = [], gewijzigd } = Astro.props;
+const { title, description: beschrijving, canonical, jsonLd = [], kruimels = [], gewijzigd, noindex = false } = Astro.props;
 // Meta description maximaal 160 tekens: hele zinnen houden, anders netjes afbreken op een woordgrens
 function kort160(t) {
   if (!t || t.length <= 160) return t;
@@ -45,6 +45,7 @@ const alleLd = [...webPageLd, ...jsonLd, ...breadcrumbLd];
     <title>{title}</title>
     <meta name="description" content={description} />
     {url && <link rel="canonical" href={url} />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

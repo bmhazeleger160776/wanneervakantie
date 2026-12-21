@@ -1,0 +1,234 @@
+{
+ "toelichting": "Extra, handgeschreven informatie voor de gemeenten met de meeste vertoningen in Google. Buren zijn slugs uit gemeenten.json.",
+ "gemeenten": {
+  "zevenaar": {
+   "kernen": [
+    "Angerlo",
+    "Babberich",
+    "Giesbeek",
+    "Lathum",
+    "Lobith",
+    "Tolkamer",
+    "Pannerden",
+    "Herwen",
+    "Aerdt",
+    "Spijk",
+    "Oud-Zevenaar"
+   ],
+   "buren": [
+    "duiven",
+    "montferland",
+    "doesburg",
+    "lingewaard"
+   ],
+   "tekst": "Zevenaar ligt in de Liemers, tegen de Duitse grens. Bij de vakantieregio's ligt hier een grens dicht bij huis: buurgemeente Montferland valt grotendeels in regio Midden, alleen het deel rond Didam valt net als Zevenaar in regio Zuid. Gaat je kind in 's-Heerenberg of Zeddam naar school, dan kunnen de vakanties dus anders vallen."
+  },
+  "oss": {
+   "kernen": [
+    "Berghem",
+    "Geffen",
+    "Herpen",
+    "Lith",
+    "Megen",
+    "Ravenstein",
+    "Maren-Kessel",
+    "Oijen"
+   ],
+   "buren": [
+    "s-hertogenbosch",
+    "bernheze",
+    "maashorst",
+    "land-van-cuijk",
+    "wijchen",
+    "maasdriel"
+   ],
+   "tekst": "Oss ligt in het noordoosten van Noord-Brabant, aan de Maas. Alle buurgemeenten, ook Wijchen en Maasdriel aan de Gelderse kant van de rivier, vallen net als Oss in regio Zuid. Pendel je naar Den Bosch of Nijmegen, dan heb je dus dezelfde schoolvakanties."
+  },
+  "gouda": {
+   "buren": [
+    "waddinxveen",
+    "zuidplas",
+    "krimpenerwaard",
+    "bodegraven-reeuwijk"
+   ],
+   "tekst": "Gouda ligt in het Groene Hart van Zuid-Holland. De stad en alle buurgemeenten vallen in regio Midden, net als Den Haag, Rotterdam en Utrecht."
+  },
+  "roosendaal": {
+   "kernen": [
+    "Wouw",
+    "Heerle",
+    "Nispen",
+    "Wouwse Plantage",
+    "Moerstraten"
+   ],
+   "buren": [
+    "bergen-op-zoom",
+    "halderberge",
+    "rucphen",
+    "steenbergen"
+   ],
+   "tekst": "Roosendaal ligt in West-Brabant, vlak bij de Belgische grens. Alle Nederlandse buurgemeenten vallen in regio Zuid. Over de grens in Vlaanderen (Essen en Kalmthout) gelden de Belgische schoolvakanties, en die wijken vaak af."
+  },
+  "zandvoort": {
+   "kernen": [
+    "Bentveld"
+   ],
+   "buren": [
+    "bloemendaal",
+    "haarlem",
+    "heemstede",
+    "noordwijk"
+   ],
+   "tekst": "Zandvoort valt in regio Noord, net als Haarlem en Bloemendaal. De zuidelijke buur Noordwijk ligt al in Zuid-Holland en valt in regio Midden. In drukke vakantieweken aan de kust kan dat verschil uitmaken: soms heeft maar één van de twee regio's vrij."
+  },
+  "arnhem": {
+   "kernen": [
+    "Schaarsbergen",
+    "Elden"
+   ],
+   "buren": [
+    "renkum",
+    "ede",
+    "rozendaal",
+    "rheden",
+    "westervoort",
+    "duiven",
+    "lingewaard",
+    "overbetuwe"
+   ],
+   "tekst": "Arnhem valt in regio Zuid, net als bijna alle buurgemeenten. De uitzondering is Ede, ten westen van Schaarsbergen: Ede valt in regio Midden, net als Wageningen. Werk of school je daar, check dan de vakantiedata extra goed."
+  },
+  "nijmegen": {
+   "kernen": [
+    "Lent",
+    "Oosterhout",
+    "Ressen"
+   ],
+   "buren": [
+    "berg-en-dal",
+    "heumen",
+    "wijchen",
+    "overbetuwe",
+    "lingewaard"
+   ],
+   "tekst": "Nijmegen en alle buurgemeenten, aan beide kanten van de Waal, vallen in regio Zuid. Je hebt dus dezelfde schoolvakanties als Arnhem, Den Bosch en Eindhoven."
+  },
+  "leeuwarden": {
+   "kernen": [
+    "Stiens",
+    "Grou",
+    "Goutum",
+    "Wirdum",
+    "Jirnsum"
+   ],
+   "buren": [
+    "waadhoeke",
+    "noardeast-fryslan",
+    "tytsjerksteradiel",
+    "smallingerland",
+    "sudwest-fryslan"
+   ],
+   "tekst": "Leeuwarden en heel Fryslân vallen in regio Noord. Omdat Noord, Midden en Zuid elk jaar wisselen wie als eerste zomervakantie heeft, kan Noord het ene jaar vroeg en het andere jaar laat vrij zijn."
+  },
+  "den-haag": {
+   "kernen": [
+    "Scheveningen",
+    "Loosduinen",
+    "Ypenburg"
+   ],
+   "buren": [
+    "rijswijk",
+    "leidschendam-voorburg",
+    "wassenaar",
+    "westland",
+    "pijnacker-nootdorp"
+   ],
+   "tekst": "Den Haag valt in regio Midden, net als de rest van de Haagse regio. Let op het verschil met Amsterdam en Haarlem: die vallen in regio Noord, dus familie of vrienden daar hebben vaak op andere momenten vakantie."
+  },
+  "breda": {
+   "kernen": [
+    "Prinsenbeek",
+    "Teteringen",
+    "Ulvenhout",
+    "Bavel"
+   ],
+   "buren": [
+    "etten-leur",
+    "zundert",
+    "alphen-chaam",
+    "gilze-en-rijen",
+    "oosterhout",
+    "drimmelen"
+   ],
+   "tekst": "Breda en alle buurgemeenten vallen in regio Zuid. Regio Zuid heeft de voorjaarsvakantie meestal rond carnaval, dus in Breda vallen die vaak samen."
+  },
+  "utrecht": {
+   "kernen": [
+    "Vleuten",
+    "De Meern",
+    "Haarzuilens"
+   ],
+   "buren": [
+    "stichtse-vecht",
+    "de-bilt",
+    "zeist",
+    "bunnik",
+    "houten",
+    "nieuwegein",
+    "ijsselstein"
+   ],
+   "tekst": "Utrecht en alle buurgemeenten vallen in regio Midden. Alleen het deel van De Ronde Venen rond Abcoude, iets verder naar het noorden, valt al in regio Noord."
+  },
+  "groningen": {
+   "kernen": [
+    "Haren",
+    "Ten Boer",
+    "Glimmen",
+    "Onnen"
+   ],
+   "buren": [
+    "het-hogeland",
+    "midden-groningen",
+    "westerkwartier",
+    "tynaarlo",
+    "eemsdelta"
+   ],
+   "tekst": "Groningen valt in regio Noord, net als de hele provincie en buurprovincie Drenthe. Sinds de fusie van 2019 horen ook Haren en Ten Boer bij de gemeente Groningen."
+  },
+  "emmen": {
+   "kernen": [
+    "Klazienaveen",
+    "Emmer-Compascuum",
+    "Nieuw-Amsterdam",
+    "Schoonebeek",
+    "Erica",
+    "Nieuw-Weerdinge"
+   ],
+   "buren": [
+    "coevorden",
+    "borger-odoorn",
+    "westerwolde"
+   ],
+   "tekst": "Emmen ligt in Zuidoost-Drenthe en valt in regio Noord, net als alle Nederlandse buurgemeenten. Aan de andere kant van de grens, in Duitsland (Nedersaksen), gelden eigen schoolvakanties."
+  },
+  "harderwijk": {
+   "kernen": [
+    "Hierden"
+   ],
+   "buren": [
+    "ermelo",
+    "nunspeet",
+    "zeewolde"
+   ],
+   "tekst": "Harderwijk ligt op de Veluwe en valt in regio Midden, net als Ermelo, Nunspeet en Zeewolde aan de overkant van het Veluwemeer. Je hebt dus dezelfde schoolvakanties als Utrecht en Amersfoort."
+  },
+  "vlaardingen": {
+   "buren": [
+    "schiedam",
+    "maassluis",
+    "midden-delfland"
+   ],
+   "tekst": "Vlaardingen valt in regio Midden, net als Rotterdam, Schiedam en de rest van de Rotterdamse regio."
+  }
+ }
+}

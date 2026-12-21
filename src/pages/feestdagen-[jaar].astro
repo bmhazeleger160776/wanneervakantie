@@ -1,13 +1,17 @@
 ---
+import { vandaag as vandaagNL } from "../lib/datum.js";
 import Base from "../layouts/Base.astro";
 import { feestdagen, brugdagen, pasen } from "../lib/feestdagen.js";
 import { volledig, dagNaam, lang, plus } from "../lib/datum.js";
-import { KALENDERJAREN } from "../lib/vakanties.js";
+import { oudJaar, KALENDERJAREN } from "../lib/vakanties.js";
 
 export function getStaticPaths() {
   return KALENDERJAREN.map((j) => ({ params: { jaar: String(j) }, props: { jaar: j } }));
 }
 const { jaar } = Astro.props;
+const nuJaar = Number(vandaagNL().slice(0, 4));
+const oud = oudJaar(jaar, vandaagNL());
+const actueelJaar = KALENDERJAREN.includes(nuJaar) ? nuJaar : KALENDERJAREN.at(-1);
 const lijst = feestdagen(jaar);
 const brug = brugdagen(jaar);
 const p = pasen(jaar);
@@ -21,8 +25,9 @@ const faq = [
 ];
 const jsonLd = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.v, acceptedAnswer: { "@type": "Answer", text: f.a } })) }];
 ---
-<Base title={`Feestdagen ${jaar} in Nederland: alle data op een rij`} description={`Alle feestdagen ${jaar}: Pasen ${lang(p, false)}, Koningsdag, Hemelvaart, Pinksteren en Kerst. Met brugdagen en welke dagen je vrij bent.`} canonical={`/feestdagen-${jaar}`} jsonLd={jsonLd} kruimels={[{ naam: `Feestdagen ${jaar}` }]}>
+<Base noindex={oud} title={`Feestdagen ${jaar} in Nederland: alle data op een rij`} description={`Alle feestdagen ${jaar}: Pasen ${lang(p, false)}, Koningsdag, Hemelvaart, Pinksteren en Kerst. Met brugdagen en welke dagen je vrij bent.`} canonical={`/feestdagen-${jaar}`} jsonLd={jsonLd} kruimels={[{ naam: `Feestdagen ${jaar}` }]}>
   <h1>Feestdagen {jaar}</h1>
+  {oud && <p class="let-op">Dit jaar is voorbij. Bekijk <a href={`/feestdagen-${actueelJaar}`}>feestdagen {actueelJaar}</a>.</p>}
   <p class="intro">Alle officiële feestdagen in Nederland in {jaar}, met de dag van de week. Op de meeste feestdagen ben je vrij; bij Goede Vrijdag en Bevrijdingsdag hangt dat af van je cao of werkgever.</p>
   <div class="tabelwrap"><table>
     <thead><tr><th>Feestdag</th><th>Datum</th></tr></thead>

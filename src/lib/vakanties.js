@@ -77,6 +77,8 @@ export function weken(start, eind) {
 
 // Gemeenten
 export const GEMEENTEN = gemData.gemeenten;
+// Handgeschreven extra info (kernen, buurgemeenten, toelichting) voor de drukst bezochte gemeenten
+export const GEMEENTE_EXTRA = lees("gemeente-extra.json").gemeenten;
 export const gemeenteVanSlug = (slug) => GEMEENTEN.find((g) => g.slug === slug);
 export const gemeentenInRegio = (r) => GEMEENTEN.filter((g) => g.regio === r);
 export const PROVINCIES = [...new Set(GEMEENTEN.map((g) => g.provincie))].sort((a, b) => a.localeCompare(b, "nl"));
@@ -99,3 +101,13 @@ export const regioLijst = (rs) => {
   const namen = rs.map((r) => REGIO_NAAM[r]);
   return namen.length === 3 ? "heel Nederland" : namen.length === 1 ? `regio ${namen[0]}` : `regio ${namen.slice(0, -1).join(", ")} en ${namen.at(-1)}`;
 };
+
+// Huidig schooljaar ("2026-2027") bij een datum; een schooljaar loopt van 1 augustus tot en met 31 juli
+export const schooljaarVan = (isoStr) => {
+  const j = Number(isoStr.slice(0, 4));
+  return isoStr.slice(5, 7) >= "08" ? `${j}-${j + 1}` : `${j - 1}-${j}`;
+};
+// Pagina's van voorbije schooljaren en kalenderjaren blijven bestaan, maar krijgen noindex en gaan uit de sitemap.
+// Zo landen zoekopdrachten naar het huidige jaar op de juiste pagina en niet op die van een oud jaar.
+export const oudSchooljaar = (sj, nu) => sj < schooljaarVan(nu);
+export const oudJaar = (j, nu) => Number(j) < Number(nu.slice(0, 4));

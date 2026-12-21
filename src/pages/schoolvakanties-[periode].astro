@@ -6,7 +6,7 @@ import VakantieTabel from "../components/VakantieTabel.astro";
 import Aftellen from "../components/Aftellen.astro";
 import GemeenteZoeker from "../components/GemeenteZoeker.astro";
 import Jaarkalender from "../components/Jaarkalender.astro";
-import { SCHOOLJAREN, KALENDERJAREN, vakantiesInSchooljaar, vakantiesInJaar, REGIOS, REGIO_NAAM, VAKANTIES, BRON, GEWIJZIGD } from "../lib/vakanties.js";
+import { SCHOOLJAREN, KALENDERJAREN, oudSchooljaar, oudJaar, schooljaarVan, vakantiesInSchooljaar, vakantiesInJaar, REGIOS, REGIO_NAAM, VAKANTIES, BRON, GEWIJZIGD } from "../lib/vakanties.js";
 import { SITE } from "../lib/site.js";
 import { periode, volledig, vandaag, kort } from "../lib/datum.js";
 import { feestdagen } from "../lib/feestdagen.js";
@@ -20,6 +20,8 @@ export function getStaticPaths() {
 const { soort, waarde } = Astro.props;
 const nu = vandaag();
 const isSJ = soort === "schooljaar";
+const oud = isSJ ? oudSchooljaar(waarde, nu) : oudJaar(waarde, nu);
+const actueel = isSJ ? (SCHOOLJAREN.includes(schooljaarVan(nu)) ? schooljaarVan(nu) : SCHOOLJAREN.at(-1)) : (KALENDERJAREN.includes(Number(nu.slice(0, 4))) ? Number(nu.slice(0, 4)) : KALENDERJAREN.at(-1));
 const lijst = isSJ ? vakantiesInSchooljaar(waarde) : vakantiesInJaar(waarde);
 const label = isSJ ? `schooljaar ${waarde}` : String(waarde);
 const zomer = lijst.find((v) => v.type === "zomervakantie");
@@ -63,8 +65,9 @@ const datasetLd = lijst.length ? {
 } : null;
 const jsonLd = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.v, acceptedAnswer: { "@type": "Answer", text: f.a } })) }, datasetLd].filter(Boolean);
 ---
-<Base gewijzigd title={titel} description={desc} canonical={`/schoolvakanties-${waarde}`} jsonLd={jsonLd} kruimels={[{ naam: `Schoolvakanties ${waarde}` }]}>
+<Base gewijzigd noindex={oud} title={titel} description={desc} canonical={`/schoolvakanties-${waarde}`} jsonLd={jsonLd} kruimels={[{ naam: `Schoolvakanties ${waarde}` }]}>
   <h1>Schoolvakanties {waarde}</h1>
+  {oud && <p class="let-op">Dit {isSJ ? "schooljaar" : "jaar"} is voorbij. Bekijk de <a href={`/schoolvakanties-${actueel}`}>schoolvakanties {actueel}</a>.</p>}
   <p class="intro">{isSJ
     ? <>Alle vakanties van schooljaar {waarde} voor regio Noord, Midden en Zuid. De zomer- en kerstvakantie liggen vast; de andere vakanties zijn adviesdata.</>
     : <>Alle schoolvakanties die in {waarde} beginnen, per regio. Zoek je het schooljaar? Bekijk {ookZien.map((o, i) => <>{i > 0 && " of "}<a href={o.url}>{o.t.toLowerCase()}</a></>)}.</>}</p>

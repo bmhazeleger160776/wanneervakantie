@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Bron from "../../components/Bron.astro";
 import Aftellen from "../../components/Aftellen.astro";
-import { GEMEENTEN, REGIO_NAAM, VAKANTIES, komende, gemeentenInRegio } from "../../lib/vakanties.js";
+import { GEMEENTEN, GEMEENTE_EXTRA, REGIO_NAAM, VAKANTIES, komende, gemeentenInRegio, gemeenteVanSlug, schooljaarVan } from "../../lib/vakanties.js";
 import { kort, volledig, vandaag, periode } from "../../lib/datum.js";
 
 export function getStaticPaths() {
@@ -14,6 +14,11 @@ const naam = REGIO_NAAM[r];
 const nu = vandaag();
 const lijst = komende(nu, r, 10);
 const zomer = lijst.find((v) => v.type === "zomervakantie");
+const sj = schooljaarVan(nu);
+const extra = GEMEENTE_EXTRA[g.slug];
+const extraBuren = (extra?.buren ?? []).map(gemeenteVanSlug).filter(Boolean);
+const andereRegioBuren = extraBuren.filter((x) => x.regio !== r);
+const titel = `Schoolvakanties ${g.naam} ${sj} (regio ${naam})${zomer ? `: zomervakantie ${zomer.jaar}` : ""}`;
 const buren = gemeentenInRegio(r).filter((x) => x.provincie === g.provincie && x.slug !== g.slug).slice(0, 12);
 const faq = [
   { v: `In welke regio valt ${g.naam}?`, a: g.opmerking ? `${g.naam} valt grotendeels in regio ${naam}. ${g.opmerking}` : `${g.naam} (${g.provincie}) valt in regio ${naam} voor de schoolvakanties.` },
@@ -22,8 +27,8 @@ const faq = [
 ].filter(Boolean);
 const jsonLd = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.v, acceptedAnswer: { "@type": "Answer", text: f.a } })) }];
 ---
-<Base gewijzigd title={`Schoolvakanties ${g.naam} – regio ${naam}`} description={`${g.naam} valt in regio ${naam}. ${zomer ? `Zomervakantie ${zomer.jaar}: ${periode(zomer.regios[r].start, zomer.regios[r].eind)}. ` : ""}Alle schoolvakanties voor ${g.naam} op een rij, met aftellen.`} canonical={`/gemeente/${g.slug}`} jsonLd={jsonLd} kruimels={[{ naam: "Gemeenten", url: "/gemeente/" }, { naam: g.naam }]}>
-  <h1>Schoolvakanties {g.naam}</h1>
+<Base gewijzigd title={titel} description={`${g.naam} valt in regio ${naam}. ${zomer ? `Zomervakantie ${zomer.jaar}: ${periode(zomer.regios[r].start, zomer.regios[r].eind)}. ` : ""}Alle schoolvakanties voor ${g.naam} op een rij, met aftellen.`} canonical={`/gemeente/${g.slug}`} jsonLd={jsonLd} kruimels={[{ naam: "Gemeenten", url: "/gemeente/" }, { naam: g.naam }]}>
+  <h1>Schoolvakanties {g.naam} {sj}</h1>
   <p class="intro">{g.naam} ({g.provincie}) valt in <a href={`/regio/${r}`} class={`regio ${r}`} style="text-decoration:none">regio {naam}</a>.{g.opmerking && <> {g.opmerking}</>}</p>
   <Aftellen vakanties={VAKANTIES} regio={r} />
 
@@ -38,6 +43,27 @@ const jsonLd = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEnti
     ))}</tbody>
   </table></div>
   <p class="muted klein">Adviesdata: scholen mogen afwijken. Check de schoolgids. <a href={`/agenda/?regio=${r}`}>Zet alle vakanties van regio {naam} in je agenda →</a></p>
+
+  {extra && (<>
+    <h2>Over {g.naam} en de vakantieregio</h2>
+    <p>{extra.tekst}</p>
+    {extra.kernen?.length > 0 && <p>De regio geldt voor de hele gemeente, dus ook voor {extra.kernen.slice(0, -1).join(", ")}{extra.kernen.length > 1 ? " en " : ""}{extra.kernen.at(-1)}.</p>}
+    {extraBuren.length > 0 && (<>
+      <h3>Buurgemeenten van {g.naam}</h3>
+      <div class="tabelwrap"><table>
+        <thead><tr><th>Gemeente</th><th>Regio</th>{zomer && <th>Zomervakantie {zomer.jaar}</th>}</tr></thead>
+        <tbody>
+          <tr class="nu"><td><strong>{g.naam}</strong></td><td><span class={`regio ${r}`}>{naam}</span></td>{zomer && <td class="nw">{kort(zomer.regios[r].start)} – {kort(zomer.regios[r].eind)}</td>}</tr>
+          {extraBuren.map((x) => (
+            <tr><td><a href={`/gemeente/${x.slug}`}>{x.naam}</a>{x.opmerking && <span class="muted klein"> · deels andere regio</span>}</td><td><span class={`regio ${x.regio}`}>{REGIO_NAAM[x.regio]}</span></td>{zomer && <td class="nw">{kort(zomer.regios[x.regio].start)} – {kort(zomer.regios[x.regio].eind)}</td>}</tr>
+          ))}
+        </tbody>
+      </table></div>
+      <p class="muted klein">{andereRegioBuren.length
+        ? `Let op: ${andereRegioBuren.map((x) => x.naam).join(" en ")} ${andereRegioBuren.length > 1 ? "vallen" : "valt"} in een andere regio dan ${g.naam}.`
+        : `Alle buurgemeenten in deze lijst vallen net als ${g.naam} in regio ${naam}.`}</p>
+    </>)}
+  </>)}
 
   <h2>Veelgestelde vragen</h2>
   {faq.map((f) => <details><summary>{f.v}</summary><p>{f.a}</p></details>)}

@@ -4,7 +4,7 @@ import Bron from "../components/Bron.astro";
 import Aftellen from "../components/Aftellen.astro";
 import Reistip from "../components/Reistip.astro";
 import GemeenteZoeker from "../components/GemeenteZoeker.astro";
-import { VAKANTIES, REGIOS, REGIO_NAAM, andereJaren, vakantiesInSchooljaar, groepen, regioLijst, weken } from "../lib/vakanties.js";
+import { VAKANTIES, REGIOS, REGIO_NAAM, oudSchooljaar, andereJaren, vakantiesInSchooljaar, groepen, regioLijst, weken } from "../lib/vakanties.js";
 import { volledig, periode, lang, verschil, plus, vandaag, dagNaam, kort } from "../lib/datum.js";
 import { pasen, feestdagen } from "../lib/feestdagen.js";
 
@@ -16,6 +16,7 @@ const nu = vandaag();
 const naam = v.naam.toLowerCase();
 const g = groepen(v);
 const voorbij = v.eind < nu;
+const oud = oudSchooljaar(v.schooljaar, nu);
 const anders = andereJaren(v);
 const zelfdeJaar = vakantiesInSchooljaar(v.schooljaar).filter((x) => x.slug !== v.slug);
 
@@ -57,7 +58,7 @@ const titel = v.gelijk
   ? `${v.naam} ${v.jaar}: ${periode(v.regios.noord.start, v.regios.noord.eind)}`
   : `${v.naam} ${v.jaar} per regio: Noord, Midden en Zuid`;
 ---
-<Base gewijzigd title={titel} description={beschrijving} canonical={`/${v.slug}`} jsonLd={jsonLd} kruimels={[{ naam: `Schoolvakanties ${v.schooljaar}`, url: `/schoolvakanties-${v.schooljaar}` }, { naam: `${v.naam} ${v.jaar}` }]}>
+<Base gewijzigd noindex={oud} title={titel} description={beschrijving} canonical={`/${v.slug}`} jsonLd={jsonLd} kruimels={[{ naam: `Schoolvakanties ${v.schooljaar}`, url: `/schoolvakanties-${v.schooljaar}` }, { naam: `${v.naam} ${v.jaar}` }]}>
   <h1>{v.info.emoji} {v.naam} {v.jaar}</h1>
   <p class="intro">{lead}</p>
   {!voorbij && <Aftellen vakanties={[v]} compact />}

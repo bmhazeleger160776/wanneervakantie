@@ -1,20 +1,25 @@
 ---
+import { vandaag as vandaagNL } from "../lib/datum.js";
 import Base from "../layouts/Base.astro";
 import Reistip from "../components/Reistip.astro";
 import { vrijPlannen } from "../lib/feestdagen.js";
 import { dagNaam, lang, kort } from "../lib/datum.js";
-import { KALENDERJAREN, vakantiesInJaar, REGIOS, REGIO_NAAM } from "../lib/vakanties.js";
+import { oudJaar, KALENDERJAREN, vakantiesInJaar, REGIOS, REGIO_NAAM } from "../lib/vakanties.js";
 
 export function getStaticPaths() {
   return KALENDERJAREN.map((j) => ({ params: { jaar: String(j) }, props: { jaar: j } }));
 }
 const { jaar } = Astro.props;
+const nuJaar = Number(vandaagNL().slice(0, 4));
+const oud = oudJaar(jaar, vandaagNL());
+const actueelJaar = KALENDERJAREN.includes(nuJaar) ? nuJaar : KALENDERJAREN.at(-1);
 const opties = vrijPlannen(jaar).sort((a, b) => a.van.localeCompare(b.van));
 const beste = [...opties].sort((a, b) => b.rendement - a.rendement || b.totaal - a.totaal).slice(0, 3);
 const mei = vakantiesInJaar(jaar).find((v) => v.type === "meivakantie");
 ---
-<Base title={`Slim vrij nemen in ${jaar}: met weinig vakantiedagen lang vrij`} description={`Zo haal je het meeste uit je vakantiedagen in ${jaar}. Bijvoorbeeld: ${beste[0].nodig} vakantiedag${beste[0].nodig > 1 ? "en" : ""} voor ${beste[0].totaal} dagen vrij rond ${beste[0].naam}. Alle combinaties met feestdagen en brugdagen.`} canonical={`/vrije-dagen-${jaar}`} kruimels={[{ naam: `Slim vrij nemen ${jaar}` }]}>
+<Base noindex={oud} title={`Slim vrij nemen in ${jaar}: met weinig vakantiedagen lang vrij`} description={`Zo haal je het meeste uit je vakantiedagen in ${jaar}. Bijvoorbeeld: ${beste[0].nodig} vakantiedag${beste[0].nodig > 1 ? "en" : ""} voor ${beste[0].totaal} dagen vrij rond ${beste[0].naam}. Alle combinaties met feestdagen en brugdagen.`} canonical={`/vrije-dagen-${jaar}`} kruimels={[{ naam: `Slim vrij nemen ${jaar}` }]}>
   <h1>Slim vrij nemen in {jaar}</h1>
+  {oud && <p class="let-op">Dit jaar is voorbij. Bekijk <a href={`/vrije-dagen-${actueelJaar}`}>vrije dagen {actueelJaar}</a>.</p>}
   <p class="intro">Met een paar vakantiedagen rond de feestdagen ben je veel langer vrij. Dit zijn de slimste combinaties voor {jaar}, uitgaande van een werkweek van maandag tot en met vrijdag.</p>
 
   <h2>De beste deals van {jaar}</h2>
