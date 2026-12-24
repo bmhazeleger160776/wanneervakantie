@@ -4,6 +4,7 @@ import Bron from "../components/Bron.astro";
 import Aftellen from "../components/Aftellen.astro";
 import VakantieTabel from "../components/VakantieTabel.astro";
 import GemeenteZoeker from "../components/GemeenteZoeker.astro";
+import PopulaireGemeenten from "../components/PopulaireGemeenten.astro";
 import { VAKANTIES, SCHOOLJAREN, KALENDERJAREN, komendeAlle, TYPE_VOLGORDE, TYPES, vanType, REGIOS, REGIO_NAAM } from "../lib/vakanties.js";
 import { vandaag, periode } from "../lib/datum.js";
 import { SITE } from "../lib/site.js";
@@ -36,6 +37,8 @@ const jsonLd = [
   <h2>Welke regio heeft mijn gemeente?</h2>
   <GemeenteZoeker />
   <ul class="chips">{REGIOS.map((r) => <li><a href={`/regio/${r}`}>Regio {REGIO_NAAM[r]}</a></li>)}</ul>
+
+  <PopulaireGemeenten titel="Schoolvakanties per gemeente" />
 
   <h2>Per vakantie</h2>
   <ul class="tegels">

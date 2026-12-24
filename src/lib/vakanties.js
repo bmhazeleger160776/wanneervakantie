@@ -111,3 +111,8 @@ export const schooljaarVan = (isoStr) => {
 // Zo landen zoekopdrachten naar het huidige jaar op de juiste pagina en niet op die van een oud jaar.
 export const oudSchooljaar = (sj, nu) => sj < schooljaarVan(nu);
 export const oudJaar = (j, nu) => Number(j) < Number(nu.slice(0, 4));
+
+// Gemeenten die we prominent linken (homepage, vakantiepagina's): de grote steden plus de gemeenten met extra info
+export const POPULAIRE_GEMEENTEN = [...new Set([...GROTE_GEMEENTEN, ...Object.keys(GEMEENTE_EXTRA)])]
+  .map(gemeenteVanSlug).filter(Boolean)
+  .sort((a, b) => a.naam.localeCompare(b.naam, "nl"));

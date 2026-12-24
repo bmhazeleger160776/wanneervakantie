@@ -32,7 +32,7 @@ const webPageLd = url
       "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#webpage`, url, name: title, description, inLanguage: "nl-NL",
       isPartOf: { "@type": "WebSite", "@id": `${site}/#website`, name: SITE.domein, url: `${site}/` },
       dateModified: datumGewijzigd, author: maker, publisher: maker,
-      ...(gewijzigd ? { isBasedOn: { "@type": "Dataset", name: "Schoolvakanties (open data)", url: "https://opendata.rijksoverheid.nl/v1/infotypes/schoolholidays", creator: { "@type": "GovernmentOrganization", name: "Rijksoverheid", url: "https://www.rijksoverheid.nl" } } } : {}),
+      ...(gewijzigd ? { isBasedOn: { "@type": "Dataset", name: "Schoolvakanties (open data)", description: "Begin- en einddata van de schoolvakanties in Nederland per vakantieregio (Noord, Midden en Zuid), gepubliceerd door de Rijksoverheid als open data.", url: "https://opendata.rijksoverheid.nl/v1/infotypes/schoolholidays", license: "https://creativecommons.org/publicdomain/zero/1.0/", creator: { "@type": "Organization", name: "Rijksoverheid", url: "https://www.rijksoverheid.nl" } } } : {}),
     }]
   : [];
 const alleLd = [...webPageLd, ...jsonLd, ...breadcrumbLd];

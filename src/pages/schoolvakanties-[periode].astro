@@ -5,6 +5,7 @@ import Reistip from "../components/Reistip.astro";
 import VakantieTabel from "../components/VakantieTabel.astro";
 import Aftellen from "../components/Aftellen.astro";
 import GemeenteZoeker from "../components/GemeenteZoeker.astro";
+import PopulaireGemeenten from "../components/PopulaireGemeenten.astro";
 import Jaarkalender from "../components/Jaarkalender.astro";
 import { SCHOOLJAREN, KALENDERJAREN, oudSchooljaar, oudJaar, schooljaarVan, vakantiesInSchooljaar, vakantiesInJaar, REGIOS, REGIO_NAAM, VAKANTIES, BRON, GEWIJZIGD } from "../lib/vakanties.js";
 import { SITE } from "../lib/site.js";
@@ -55,7 +56,7 @@ const datasetLd = lijst.length ? {
   keywords: ["schoolvakanties", `schoolvakanties ${waarde}`, "vakantieregio", "Noord", "Midden", "Zuid", "Nederland"],
   license: "https://creativecommons.org/publicdomain/zero/1.0/",
   isAccessibleForFree: true,
-  creator: { "@type": "GovernmentOrganization", name: "Rijksoverheid", url: "https://www.rijksoverheid.nl" },
+  creator: { "@type": "Organization", name: "Rijksoverheid", url: "https://www.rijksoverheid.nl" },
   publisher: { "@type": "Person", "@id": `${SITE.url}/#maker`, name: SITE.maker, url: `${SITE.url}/over` },
   isBasedOn: BRON,
   spatialCoverage: { "@type": "Place", name: "Nederland" },
@@ -99,6 +100,7 @@ const jsonLd = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEnti
 
   <h2>Welke regio heb ik?</h2>
   <GemeenteZoeker label="Zoek je gemeente" />
+  <PopulaireGemeenten titel="Bekijk de vakanties van jouw gemeente" />
 
   <h2>Veelgestelde vragen</h2>
   {faq.map((f) => <details><summary>{f.v}</summary><p>{f.a}</p></details>)}

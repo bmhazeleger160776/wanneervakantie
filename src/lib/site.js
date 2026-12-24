@@ -12,5 +12,5 @@ export const SITE = {
   // IndexNow-sleutel (openbaar, staat ook in public/<sleutel>.txt). Laat Bing en andere zoekmachines direct weten dat er iets is veranderd.
   indexNowKey: "a311419ffc4d532941bfe5b16d085c12",
   // Datum waarop teksten en opbouw van de site voor het laatst zijn aangepast. Bij inhoudelijke wijzigingen bijwerken.
-  bijgewerkt: "2026-12-21",
+  bijgewerkt: "2026-12-24",
 };

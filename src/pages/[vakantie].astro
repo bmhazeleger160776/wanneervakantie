@@ -4,6 +4,7 @@ import Bron from "../components/Bron.astro";
 import Aftellen from "../components/Aftellen.astro";
 import Reistip from "../components/Reistip.astro";
 import GemeenteZoeker from "../components/GemeenteZoeker.astro";
+import PopulaireGemeenten from "../components/PopulaireGemeenten.astro";
 import { VAKANTIES, REGIOS, REGIO_NAAM, oudSchooljaar, andereJaren, vakantiesInSchooljaar, groepen, regioLijst, weken } from "../lib/vakanties.js";
 import { volledig, periode, lang, verschil, plus, vandaag, dagNaam, kort } from "../lib/datum.js";
 import { pasen, feestdagen } from "../lib/feestdagen.js";
@@ -115,6 +116,7 @@ const titel = v.gelijk
   <h2>Welke regio heb ik?</h2>
   <p>Je regio hangt af van de gemeente waar de school staat.</p>
   <GemeenteZoeker label="Zoek de regio van jouw gemeente" />
+  <PopulaireGemeenten titel="Bekijk de vakanties van jouw gemeente" />
 
   <h2>Veelgestelde vragen</h2>
   {faq.map((f) => <details><summary>{f.v}</summary><p>{f.a}</p></details>)}

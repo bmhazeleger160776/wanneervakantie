@@ -1,0 +1,11 @@
+---
+import { POPULAIRE_GEMEENTEN, REGIO_NAAM } from "../lib/vakanties.js";
+// Toont populaire gemeenten als chips. Met `regio` alleen de gemeenten uit die regio.
+const { titel = "Populaire gemeenten", regio, max = 80 } = Astro.props;
+const lijst = POPULAIRE_GEMEENTEN.filter((g) => !regio || g.regio === regio).slice(0, max);
+---
+{lijst.length > 0 && (<>
+  <h2>{titel}</h2>
+  <ul class="chips">{lijst.map((g) => <li><a href={`/gemeente/${g.slug}`} title={`Schoolvakanties ${g.naam} (regio ${REGIO_NAAM[g.regio]})`}>{g.naam}</a></li>)}</ul>
+  <p class="meer"><a href="/gemeente/">Alle 342 gemeenten →</a></p>
+</>)}

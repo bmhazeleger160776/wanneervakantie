@@ -229,6 +229,325 @@
     "midden-delfland"
    ],
    "tekst": "Vlaardingen valt in regio Midden, net als Rotterdam, Schiedam en de rest van de Rotterdamse regio."
+  },
+  "almelo": {
+   "kernen": [
+    "Aadorp",
+    "Bornerbroek"
+   ],
+   "buren": [
+    "twenterand",
+    "wierden",
+    "hof-van-twente",
+    "borne",
+    "tubbergen"
+   ],
+   "tekst": "Almelo ligt in Twente en valt in regio Noord, net als heel Overijssel. Alle buurgemeenten hebben dus dezelfde schoolvakanties als Almelo, ook Hengelo en Enschede iets verder naar het oosten."
+  },
+  "texel": {
+   "kernen": [
+    "Den Burg",
+    "De Koog",
+    "Den Hoorn",
+    "Oudeschild",
+    "Oosterend",
+    "De Cocksdorp"
+   ],
+   "buren": [
+    "den-helder"
+   ],
+   "tekst": "Texel valt in regio Noord, net als Den Helder aan de overkant van het Marsdiep. Omdat veel gezinnen uit regio Midden en Zuid juist in hun eigen vakantie naar Texel komen, is het op het eiland vaak ook druk als de Texelse scholen gewoon open zijn."
+  },
+  "eindhoven": {
+   "buren": [
+    "best",
+    "son-en-breugel",
+    "nuenen-gerwen-en-nederwetten",
+    "geldrop-mierlo",
+    "waalre",
+    "veldhoven",
+    "oirschot"
+   ],
+   "tekst": "Eindhoven en de hele regio eromheen vallen in regio Zuid. Of je nu in Veldhoven, Best of Geldrop woont of werkt: de schoolvakanties vallen overal op dezelfde data."
+  },
+  "wageningen": {
+   "buren": [
+    "ede",
+    "renkum",
+    "neder-betuwe"
+   ],
+   "tekst": "Wageningen valt in regio Midden, net als Ede. De oosterburen in Renkum (met onder meer Oosterbeek en Renkum zelf) vallen al in regio Zuid. Woon je in Wageningen en gaat je kind in Renkum naar school, of andersom, dan kunnen de vakanties dus verschillen."
+  },
+  "zwijndrecht": {
+   "kernen": [
+    "Heerjansdam"
+   ],
+   "buren": [
+    "dordrecht",
+    "hendrik-ido-ambacht",
+    "barendrecht"
+   ],
+   "tekst": "Zwijndrecht ligt in de Drechtsteden en valt in regio Midden, net als Dordrecht, Hendrik-Ido-Ambacht en Barendrecht aan de overkant van de Oude Maas."
+  },
+  "zwolle": {
+   "kernen": [
+    "Windesheim"
+   ],
+   "buren": [
+    "kampen",
+    "dalfsen",
+    "hattem",
+    "olst-wijhe"
+   ],
+   "tekst": "Zwolle valt in regio Noord, net als de rest van Overijssel. Ook buurgemeente Hattem, die in Gelderland ligt, valt in regio Noord. Zo heeft de hele regio rond Zwolle dezelfde schoolvakanties."
+  },
+  "enschede": {
+   "kernen": [
+    "Glanerbrug",
+    "Lonneker"
+   ],
+   "buren": [
+    "hengelo",
+    "haaksbergen",
+    "losser"
+   ],
+   "tekst": "Enschede valt in regio Noord, net als heel Twente. Over de grens in Duitsland (Gronau) gelden de schoolvakanties van Noordrijn-Westfalen, en die vallen vaak heel anders."
+  },
+  "delft": {
+   "buren": [
+    "rijswijk",
+    "pijnacker-nootdorp",
+    "midden-delfland"
+   ],
+   "tekst": "Delft valt in regio Midden, net als Den Haag, Rotterdam en alle buurgemeenten. Studenten en gezinnen die tussen deze steden pendelen, hebben dus dezelfde schoolvakanties."
+  },
+  "alkmaar": {
+   "kernen": [
+    "Oudorp",
+    "Koedijk",
+    "De Rijp",
+    "Graft",
+    "Schermerhorn"
+   ],
+   "buren": [
+    "heiloo",
+    "bergen-noord-holland",
+    "castricum",
+    "dijk-en-waard"
+   ],
+   "tekst": "Alkmaar valt in regio Noord, net als heel Noord-Holland. De badplaatsen in de buurt, zoals Bergen en Egmond, zijn vaak drukker in de vakanties van regio Midden en Zuid."
+  },
+  "oosterhout": {
+   "kernen": [
+    "Dorst",
+    "Den Hout"
+   ],
+   "buren": [
+    "breda",
+    "geertruidenberg",
+    "dongen",
+    "drimmelen"
+   ],
+   "tekst": "Oosterhout valt in regio Zuid, net als Breda en de andere buurgemeenten in West-Brabant. De vakantiedata zijn dus gelijk aan die in de rest van Noord-Brabant."
+  },
+  "rheden": {
+   "kernen": [
+    "Velp",
+    "Dieren",
+    "Rheden",
+    "De Steeg",
+    "Ellecom",
+    "Spankeren",
+    "Laag-Soeren"
+   ],
+   "buren": [
+    "arnhem",
+    "rozendaal",
+    "doesburg",
+    "brummen"
+   ],
+   "tekst": "Rheden valt in regio Zuid, net als Arnhem en Doesburg. Buurgemeente Brummen, ten noorden van Dieren, valt in regio Midden. Gaat je kind in Brummen of Eerbeek naar school, check dan de data van die school."
+  },
+  "ridderkerk": {
+   "kernen": [
+    "Bolnes",
+    "Slikkerveer",
+    "Rijsoord"
+   ],
+   "buren": [
+    "rotterdam",
+    "barendrecht",
+    "zwijndrecht",
+    "hendrik-ido-ambacht"
+   ],
+   "tekst": "Ridderkerk valt in regio Midden, net als Rotterdam en de Drechtsteden. Alle buurgemeenten hebben dus dezelfde schoolvakanties."
+  },
+  "goeree-overflakkee": {
+   "kernen": [
+    "Middelharnis",
+    "Sommelsdijk",
+    "Ouddorp",
+    "Dirksland",
+    "Oude-Tonge",
+    "Stellendam"
+   ],
+   "buren": [
+    "hoeksche-waard",
+    "voorne-aan-zee",
+    "schouwen-duiveland"
+   ],
+   "tekst": "Goeree-Overflakkee hoort bij Zuid-Holland en valt in regio Midden. Over de Brouwersdam en de Grevelingendam ligt Schouwen-Duiveland, en dat valt als Zeeuwse gemeente in regio Zuid. In Ouddorp en aan de Grevelingen merk je dat: Zeeuwse gezinnen zijn soms vrij als de scholen op Goeree-Overflakkee open zijn."
+  },
+  "oegstgeest": {
+   "buren": [
+    "leiden",
+    "katwijk",
+    "teylingen"
+   ],
+   "tekst": "Oegstgeest valt in regio Midden, net als Leiden en Katwijk. Let op het verschil met de regio rond Haarlem: die valt in regio Noord."
+  },
+  "wijchen": {
+   "kernen": [
+    "Alverna",
+    "Batenburg",
+    "Bergharen",
+    "Hernen",
+    "Leur",
+    "Balgoij",
+    "Niftrik"
+   ],
+   "buren": [
+    "nijmegen",
+    "beuningen",
+    "druten",
+    "heumen",
+    "oss"
+   ],
+   "tekst": "Wijchen valt in regio Zuid, net als Nijmegen en Oss. Alle buurgemeenten, aan beide kanten van de Maas, hebben dezelfde schoolvakanties."
+  },
+  "tiel": {
+   "kernen": [
+    "Kapel-Avezaath",
+    "Wadenoijen",
+    "Zennewijnen"
+   ],
+   "buren": [
+    "buren",
+    "west-betuwe",
+    "neder-betuwe"
+   ],
+   "tekst": "Tiel valt in regio Midden, net als de rest van de Betuwe rond de stad. Buurgemeente Neder-Betuwe is wel verdeeld: het deel rond Dodewaard valt in regio Zuid. Verder naar het oosten, richting Nijmegen en Arnhem, begint regio Zuid."
+  },
+  "zoetermeer": {
+   "buren": [
+    "leidschendam-voorburg",
+    "pijnacker-nootdorp",
+    "lansingerland",
+    "zuidplas"
+   ],
+   "tekst": "Zoetermeer valt in regio Midden, net als Den Haag, Rotterdam en alle buurgemeenten. Pendel je naar een van die steden, dan heb je dezelfde schoolvakanties."
+  },
+  "veenendaal": {
+   "buren": [
+    "ede",
+    "rhenen",
+    "utrechtse-heuvelrug",
+    "renswoude"
+   ],
+   "tekst": "Veenendaal valt in regio Midden, net als Ede, Rhenen en de Utrechtse Heuvelrug. Ook al ligt Ede in Gelderland en Veenendaal in Utrecht: de schoolvakanties zijn hier overal gelijk."
+  },
+  "dronten": {
+   "kernen": [
+    "Biddinghuizen",
+    "Swifterbant"
+   ],
+   "buren": [
+    "lelystad",
+    "kampen",
+    "noordoostpolder",
+    "elburg",
+    "oldebroek"
+   ],
+   "tekst": "Dronten valt in regio Noord, net als Lelystad en Kampen. Aan de overkant van het Drontermeer liggen Elburg en Oldebroek, en die vallen in regio Midden. Werk of school je daar, dan kunnen de vakanties dus anders vallen."
+  },
+  "purmerend": {
+   "kernen": [
+    "Middenbeemster",
+    "Zuidoostbeemster",
+    "Westbeemster"
+   ],
+   "buren": [
+    "edam-volendam",
+    "waterland",
+    "wormerland"
+   ],
+   "tekst": "Purmerend valt in regio Noord, net als Amsterdam en heel Noord-Holland. Sinds de fusie met Beemster in 2022 geldt dat ook voor de Beemsterdorpen."
+  },
+  "haarlem": {
+   "kernen": [
+    "Spaarndam"
+   ],
+   "buren": [
+    "bloemendaal",
+    "heemstede",
+    "haarlemmermeer",
+    "velsen"
+   ],
+   "tekst": "Haarlem valt in regio Noord, net als Amsterdam en Zandvoort. Iets verder naar het zuiden, vanaf Hillegom en Lisse in Zuid-Holland, begint regio Midden."
+  },
+  "amsterdam": {
+   "buren": [
+    "amstelveen",
+    "ouder-amstel",
+    "diemen",
+    "zaanstad",
+    "haarlemmermeer",
+    "oostzaan",
+    "landsmeer",
+    "waterland"
+   ],
+   "tekst": "Amsterdam valt in regio Noord, net als alle buurgemeenten. Familie of vrienden in Utrecht, Den Haag of Rotterdam zitten in regio Midden en hebben dus vaak op andere momenten vakantie."
+  },
+  "rotterdam": {
+   "kernen": [
+    "Hoek van Holland",
+    "Rozenburg",
+    "Pernis",
+    "Hoogvliet"
+   ],
+   "buren": [
+    "schiedam",
+    "capelle-aan-den-ijssel",
+    "krimpen-aan-den-ijssel",
+    "lansingerland",
+    "barendrecht",
+    "albrandswaard",
+    "ridderkerk",
+    "nissewaard"
+   ],
+   "tekst": "Rotterdam valt in regio Midden, net als de hele Rijnmond. Ook Hoek van Holland en Rozenburg horen bij Rotterdam, dus daar gelden dezelfde data. Amsterdam valt in regio Noord en Brabant in regio Zuid."
+  },
+  "tilburg": {
+   "kernen": [
+    "Berkel-Enschot",
+    "Udenhout"
+   ],
+   "buren": [
+    "goirle",
+    "oisterwijk",
+    "hilvarenbeek",
+    "loon-op-zand",
+    "dongen"
+   ],
+   "tekst": "Tilburg valt in regio Zuid, net als heel Noord-Brabant. Ook Berkel-Enschot en Udenhout horen bij Tilburg en hebben dus dezelfde schoolvakanties."
+  },
+  "maastricht": {
+   "buren": [
+    "eijsden-margraten",
+    "meerssen",
+    "valkenburg-aan-de-geul"
+   ],
+   "tekst": "Maastricht valt in regio Zuid, net als heel Limburg. Net over de grens in België (Lanaken, Riemst, Visé) gelden de Belgische schoolvakanties, en die wijken vaak sterk af."
   }
  }
 }
